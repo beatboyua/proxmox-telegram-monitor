@@ -1,0 +1,10 @@
+[Unit]
+Description=Host health checks with Telegram alerts
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pve-monitor
+TimeoutStartSec=4min
+Nice=10

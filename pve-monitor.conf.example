@@ -1,0 +1,30 @@
+# Copy to /etc/pve-monitor.conf, then: chmod 600 /etc/pve-monitor.conf
+
+# Telegram: token from @BotFather and the chat that gets the alerts
+TG_TOKEN=""
+TG_CHAT_ID=""
+
+# Name shown in the messages (default: short hostname)
+#HOST_NAME="pve1"
+
+# Checks to run, remove what you do not need
+CHECKS="reboot disk memory load raid smart services guests backups ssh"
+
+# Thresholds
+DISK_WARN=85
+DISK_CRIT=95
+MEM_WARN=92
+MEM_CRIT=97
+LOAD_WARN=1.5            # 15-minute load per CPU core
+NVME_WEAR_WARN=90        # percent
+
+SERVICES="pveproxy pvedaemon ssh cron"
+BACKUP_MAX_AGE_HOURS=30
+IGNORE_GUESTS=""         # VMIDs that may stay stopped, separated by spaces
+
+# IPv4 addresses and networks that may log in over SSH.
+# A login from any other address is reported as critical.
+TRUSTED_NETS="192.0.2.10 198.51.100.0/24"
+
+REMIND_HOURS=12          # repeat an open problem this often
+QUIET_HOURS="22-8"       # only critical alerts make a sound
